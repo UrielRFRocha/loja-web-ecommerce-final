@@ -1,4 +1,3 @@
-
 package br.edu.ifto.web.dao;
 
 import java.sql.Connection;
@@ -19,13 +18,19 @@ public class ProdutoDAO {
 
         List<Produto> produtos = new ArrayList<>();
 
-        String sql = "SELECT id, nome, descricao, preco FROM produtos ORDER BY id";
+        String sql = """
+            SELECT id, nome, descricao, preco
+            FROM produto
+            WHERE ativo = TRUE
+            ORDER BY id
+            """;
 
         try (Connection conn = connectionFactory.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql);
              ResultSet rs = stmt.executeQuery()) {
 
             while (rs.next()) {
+
                 Produto produto = new Produto(
                     rs.getInt("id"),
                     rs.getString("nome"),
@@ -37,6 +42,7 @@ public class ProdutoDAO {
             }
 
         } catch (SQLException e) {
+
             throw new RuntimeException(
                 "Erro ao listar produtos do banco de dados", e
             );
@@ -47,7 +53,12 @@ public class ProdutoDAO {
 
     public Produto buscarPorId(int id) {
 
-        String sql = "SELECT id, nome, descricao, preco FROM produtos WHERE id = ?";
+        String sql = """
+            SELECT id, nome, descricao, preco
+            FROM produto
+            WHERE id = ?
+              AND ativo = TRUE
+            """;
 
         try (Connection conn = connectionFactory.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
@@ -57,6 +68,7 @@ public class ProdutoDAO {
             try (ResultSet rs = stmt.executeQuery()) {
 
                 if (rs.next()) {
+
                     return new Produto(
                         rs.getInt("id"),
                         rs.getString("nome"),
@@ -67,6 +79,7 @@ public class ProdutoDAO {
             }
 
         } catch (SQLException e) {
+
             throw new RuntimeException(
                 "Erro ao buscar produto no banco de dados", e
             );

@@ -10,7 +10,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Carrinho - Loja Web</title>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/style.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/style.css?v=20261209">
 </head>
 
 <body>
@@ -95,6 +95,13 @@
                         <fmt:formatNumber value="${valorTotal}" type="currency" currencySymbol="R$" />
                     </strong>
                 </div>
+
+                <c:if test="${not empty itens}">
+                    <a class="btn btn-primario btn-bloco"
+                       href="${pageContext.request.contextPath}/checkout">
+                        Finalizar compra
+                    </a>
+                </c:if>
 
                 <a class="btn btn-secundario btn-bloco" href="${pageContext.request.contextPath}/produtos">
                     Continuar comprando

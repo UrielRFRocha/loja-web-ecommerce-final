@@ -1,38 +1,149 @@
-LOJA WEB - ATIVIDADE PRATICA COM BANCO DE DADOS
+LOJA WEB - E-COMMERCE FINAL
 
-Esta e a evolucao da Loja Web anterior: mantem produtos, carrinho, login com HttpSession e estilo original. Agora utiliza PostgreSQL e JDBC para armazenar e consultar usuarios e produtos.
+Aluno: Uriel Ribeiro
+Instituição: IFTO
+Disciplina: Programação para Web I
 
-1. Abra ESTA pasta no VS Code (a pasta que contem pom.xml).
-2. Abra o terminal PowerShell nesta pasta.
-3. Execute: mvn clean package
-4. Execute: docker compose up --build -d
-5. Aguarde 10 a 20 segundos. Abra: http://localhost:8082/loja-web-sessao/
-6. Login: http://localhost:8082/loja-web-sessao/login
-7. Produtos: http://localhost:8082/loja-web-sessao/produtos
+==================================================
+1. EXECUÇÃO LOCAL
+==================================================
 
-Usuarios de teste:
-Uriel Ribeiro: uriel@ifto.com / ifto
-Aline Matos: aline@fasec.com / fasec
+Abra a pasta do projeto no VS Code.
+A pasta deve conter o arquivo pom.xml.
 
-Banco de dados:
-PostgreSQL 16, configurado no compose.yaml.
-O banco e iniciado automaticamente pelo Docker Compose.
-O arquivo database/init.sql cria as tabelas usuarios e produtos e cadastra os dados iniciais na primeira inicializacao de um banco novo.
-Nao e necessario instalar ou configurar o PostgreSQL manualmente.
+No terminal, execute:
 
-Se a porta 8082 estiver ocupada, execute docker ps e verifique qual container esta utilizando essa porta. Alternativamente, altere 8082:8080 no compose.yaml para outra porta disponivel.
+mvn clean package
 
-Para atualizar o projeto: mvn clean package e docker compose up --build -d.
-Para encerrar: docker compose down.
+docker compose up -d --build
 
-Fluxo da atividade:
-GET /login -> LoginServlet -> forward login.jsp
-POST /login -> UsuarioDAO -> consulta PostgreSQL -> credenciais invalidas: erro na JSP; validas: HttpSession usuarioLogado e redirect para /
-POST /logout -> invalida HttpSession -> redirect /
-GET /produtos -> ProdutoServlet -> ProdutoDAO -> consulta produtos no PostgreSQL -> forward produtos.jsp
-POST /carrinho/itens -> CarrinhoItemServlet -> ProdutoDAO -> busca produto no PostgreSQL e adiciona ao carrinho da HttpSession
-GET /carrinho -> CarrinhoServlet -> exibe os produtos do carrinho
-DELETE /carrinho/itens -> remove o produto do carrinho
-index.jsp usa sessionScope.usuarioLogado.nome via EL e JSTL sem scriptlets.
+Aguarde a inicialização dos containers.
 
-ATENCAO: nao acesse localhost:8080; esta aplicacao utiliza a porta 8082.
+Acesse:
+
+http://localhost:8090/loja-web-sessao/
+
+==================================================
+2. USUÁRIOS DE TESTE
+==================================================
+
+Usuário 1:
+Nome: Uriel Ribeiro
+E-mail: uriel@ifto.com
+Senha: ifto
+
+Usuário 2:
+Nome: Aline Matos
+E-mail: aline@fasec.com
+Senha: fasec
+
+==================================================
+3. TESTANDO A APLICAÇÃO
+==================================================
+
+1. Acesse a página inicial.
+2. Realize o login.
+3. Acesse a página de produtos.
+4. Adicione produtos ao carrinho.
+5. Acesse o carrinho de compras.
+6. Clique em Finalizar compra.
+7. Confira os dados do cliente e os valores.
+8. Clique em Confirmar pedido.
+9. Verifique o número do pedido.
+10. Retorne ao carrinho e confira se está vazio.
+11. Clique em Sair.
+12. Tente acessar a página de produtos sem login.
+
+O sistema deverá redirecionar para a tela de login.
+
+==================================================
+4. BANCO DE DADOS
+==================================================
+
+PostgreSQL 16.
+
+Tabelas:
+
+- usuario
+- produto
+- pedido
+- pedido_item
+
+O banco é iniciado automaticamente pelo Docker
+Compose, utilizando o arquivo database/init.sql
+na primeira inicialização de um banco novo.
+
+Não é necessário instalar o PostgreSQL manualmente.
+
+Consultar pedidos:
+
+docker compose exec db psql -U postgres -d loja_web -c "SELECT * FROM pedido;"
+
+Consultar itens dos pedidos:
+
+docker compose exec db psql -U postgres -d loja_web -c "SELECT * FROM pedido_item;"
+
+==================================================
+5. GITHUB CODESPACES
+==================================================
+
+1. Abra o repositório no GitHub.
+2. Clique em Code.
+3. Selecione Codespaces.
+4. Crie um Codespace na branch main.
+5. Aguarde a inicialização do ambiente.
+6. Verifique se Java 21, Maven e Docker estão disponíveis.
+7. Execute os comandos:
+
+mvn clean package
+
+docker compose up -d --build
+
+8. Acesse a aba Ports.
+9. Encaminhe a porta 8090.
+10. Altere a visibilidade da porta para Public.
+11. Abra a URL disponibilizada.
+12. Acrescente /loja-web-sessao/ ao final da URL.
+
+O Codespace deve permanecer em execução para
+manter a aplicação disponível.
+
+==================================================
+6. RECURSOS IMPLEMENTADOS
+==================================================
+
+- Autenticação com PostgreSQL.
+- ConnectionFactory e camada DAO.
+- HttpSession.
+- Carrinho de compras.
+- EncodingFilter.
+- AutenticacaoFilter.
+- ServletContextListener.
+- HttpSessionListener.
+- Contagem de sessões ativas.
+- Data e hora de inicialização.
+- Checkout.
+- Confirmação de pedidos.
+- Transação JDBC com commit e rollback.
+- Preservação do carrinho em caso de falha.
+- Limpeza do carrinho após confirmação.
+- Logout e invalidação da sessão.
+
+==================================================
+7. ENCERRAR A APLICAÇÃO
+==================================================
+
+docker compose down
+
+Os dados do banco são preservados no volume Docker.
+
+==================================================
+ATENÇÃO
+==================================================
+
+A aplicação utiliza a porta 8090.
+
+As instruções detalhadas estão no README.md.
+
+As credenciais fornecidas são destinadas apenas
+ao ambiente acadêmico de demonstração.

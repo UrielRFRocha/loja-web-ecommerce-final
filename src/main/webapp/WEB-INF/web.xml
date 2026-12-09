@@ -3,5 +3,35 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
          version="4.0">
-    <display-name>Loja Web - Sessão</display-name>
+
+    <display-name>Loja Web - Ecommerce</display-name>
+
+    <!-- Filtro de codificacao UTF-8 -->
+    <filter>
+        <filter-name>EncodingFilter</filter-name>
+        <filter-class>br.edu.ifto.web.filter.EncodingFilter</filter-class>
+    </filter>
+
+    <!-- Filtro de autenticacao -->
+    <filter>
+        <filter-name>AutenticacaoFilter</filter-name>
+        <filter-class>br.edu.ifto.web.filter.AutenticacaoFilter</filter-class>
+    </filter>
+
+    <!-- Primeiro filtro: UTF-8 -->
+    <filter-mapping>
+        <filter-name>EncodingFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <!-- Segundo filtro: autenticacao -->
+    <filter-mapping>
+        <filter-name>AutenticacaoFilter</filter-name>
+        <url-pattern>/produtos</url-pattern>
+        <url-pattern>/carrinho</url-pattern>
+        <url-pattern>/carrinho/*</url-pattern>
+        <url-pattern>/checkout</url-pattern>
+        <url-pattern>/pedidos</url-pattern>
+    </filter-mapping>
+
 </web-app>

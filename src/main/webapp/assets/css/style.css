@@ -372,3 +372,29 @@ footer {
 .campo{display:flex;flex-direction:column;gap:7px;margin:16px 0}.campo label{font-weight:600}.campo input{padding:13px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;width:100%}
 .mensagem.erro{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;border-radius:8px;padding:12px;margin-bottom:14px}
 .login-ajuda{text-align:center;margin-top:18px;color:#64748b;font-size:.9rem}
+
+/* Manter o rodape na parte inferior da tela */
+
+html {
+    height: 100%;
+}
+
+body {
+    min-height: 100vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+body > header {
+    flex-shrink: 0;
+}
+
+body > main {
+    flex: 1 0 auto !important;
+}
+
+body > footer {
+    margin-top: auto !important;
+    flex-shrink: 0;
+    width: 100%;
+}

@@ -1,0 +1,10 @@
+PROJETO FINAL - LOJA WEB E-COMMERCE
+
+Repositório GitHub:
+
+https://github.com/UrielRFRocha/loja-web-ecommerce-final
+
+
+Loja Web funcionando pelo GitHub Codespaces:
+
+URL pública pendente de configuração.

@@ -1,4 +1,3 @@
-
 package br.edu.ifto.web.dao;
 
 import java.sql.Connection;
@@ -20,10 +19,11 @@ public class UsuarioDAO {
         }
 
         String sql = """
-            SELECT nome, email
-            FROM usuarios
+            SELECT id, nome, email
+            FROM usuario
             WHERE LOWER(email) = LOWER(?)
               AND senha = crypt(?, senha)
+              AND ativo = TRUE
             """;
 
         try (Connection conn = connectionFactory.getConnection();
@@ -36,6 +36,7 @@ public class UsuarioDAO {
 
                 if (rs.next()) {
                     return new Usuario(
+                        rs.getLong("id"),
                         rs.getString("nome"),
                         rs.getString("email")
                     );

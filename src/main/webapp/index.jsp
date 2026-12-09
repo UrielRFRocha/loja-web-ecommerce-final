@@ -1,4 +1,3 @@
-
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
@@ -10,7 +9,7 @@
     <title>Loja Web - Início</title>
 
     <link rel="stylesheet"
-          href="${pageContext.request.contextPath}/assets/css/style.css">
+          href="${pageContext.request.contextPath}/assets/css/style.css?v=999">
 </head>
 
 <body>
@@ -115,7 +114,27 @@
     </main>
 
     <footer>
-        Programação para Web I
+
+        <div class="container">
+
+            <div>
+                Programação para Web I
+            </div>
+
+            <div style="margin-top:8px; font-size:13px;">
+
+                Aplicação iniciada em:
+                <c:out value="${applicationScope.inicioAplicacao}" />
+
+                &nbsp; | &nbsp;
+
+                Sessões ativas:
+                <c:out value="${applicationScope.sessoesAtivas}" />
+
+            </div>
+
+        </div>
+
     </footer>
 
 </body>
