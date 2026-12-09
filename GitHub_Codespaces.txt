@@ -1,10 +1,23 @@
-PROJETO FINAL - LOJA WEB E-COMMERCE
+PROJETO FINAL — LOJA WEB E-COMMERCE
+
+Aluno: Uriel Ribeiro
+Instituição: Instituto Federal do Tocantins (IFTO)
+Disciplina: Programação para Web I
 
 Repositório GitHub:
 
 https://github.com/UrielRFRocha/loja-web-ecommerce-final
 
-
 Loja Web funcionando pelo GitHub Codespaces:
 
-URL pública pendente de configuração.
+https://automatic-train-r5qpqgj657rc5j4-8090.app.github.dev/loja-web-sessao/
+
+Credenciais para teste:
+
+Usuário 1:
+E-mail: uriel@ifto.com
+Senha: ifto
+
+Usuário 2:
+E-mail: aline@fasec.com
+Senha: fasec
