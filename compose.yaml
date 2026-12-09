@@ -11,6 +11,8 @@ services:
       DB_NAME: loja_web
       DB_USER: postgres
       DB_PASSWORD: postgres
+      TZ: America/Araguaina
+      JAVA_TOOL_OPTIONS: "-Duser.timezone=America/Araguaina"
     depends_on:
       db:
         condition: service_healthy
@@ -21,6 +23,8 @@ services:
       POSTGRES_DB: loja_web
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
+      TZ: America/Araguaina
+    command: ["postgres", "-c", "timezone=America/Araguaina"]
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
